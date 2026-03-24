@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #006b2c;
+  --color-primary-container: #00451a;
+  --color-on-primary: #ffffff;
+
+  --color-tertiary: #a72d51;
+  --color-on-tertiary: #ffffff;
+
+  --color-surface: #fcf9f8;
+  --color-surface-dim: #f0ebe9;
+  --color-surface-bright: #ffffff;
+
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f6f3f2;
+  --color-surface-container: #f4efed;
+  --color-surface-container-high: #ede8e6;
+  --color-surface-container-highest: #e6e0de;
+
+  --color-on-surface: #1c1b1b;
+  --color-outline: color-mix(in srgb, var(--color-on-surface) 60%, transparent);
+  --color-outline-variant: #1c1b1b;
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+  --color-on-error: #ffffff;
+  --color-on-error-container: #410002;
+
+  --shadow-ambient: 0 20px 40px -4px color-mix(in srgb, var(--color-on-surface) 8%, transparent);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    font-family: var(--font-inter), sans-serif;
+  }
+}
+
+@utility text-display-lg {
+  font-size: 3.5rem;
+  line-height: 1.1;
+  font-weight: 700;
+}
+
+@utility text-headline-md {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+@utility text-title-md {
+  font-size: 1.125rem;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+@utility text-body-md {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+@utility text-label-md {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}

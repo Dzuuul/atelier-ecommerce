@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Atelier | The Digital Atelier</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-high": "#ebe7e7",
+              "on-primary-fixed": "#002109",
+              "on-surface-variant": "#3e4a3d",
+              "tertiary-fixed-dim": "#ffb2bf",
+              "inverse-surface": "#313030",
+              "on-error-container": "#93000a",
+              "outline": "#6e7b6c",
+              "on-tertiary-fixed-variant": "#8a143c",
+              "surface": "#fcf9f8",
+              "on-error": "#ffffff",
+              "on-surface": "#1c1b1b",
+              "primary-fixed": "#7ffc97",
+              "surface-container-low": "#f6f3f2",
+              "on-tertiary": "#ffffff",
+              "inverse-on-surface": "#f3f0ef",
+              "surface-container-highest": "#e5e2e1",
+              "tertiary": "#a72d51",
+              "tertiary-fixed": "#ffd9de",
+              "on-secondary-container": "#406c46",
+              "background": "#fcf9f8",
+              "primary": "#006b2c",
+              "on-primary-container": "#f7fff2",
+              "on-background": "#1c1b1b",
+              "on-primary-fixed-variant": "#005320",
+              "primary-container": "#00873a",
+              "surface-tint": "#006e2d",
+              "outline-variant": "#bdcaba",
+              "inverse-primary": "#62df7d",
+              "on-primary": "#ffffff",
+              "surface-container-lowest": "#ffffff",
+              "tertiary-container": "#c74668",
+              "on-tertiary-fixed": "#3f0016",
+              "secondary-fixed": "#bdefbe",
+              "surface-variant": "#e5e2e1",
+              "surface-bright": "#fcf9f8",
+              "secondary-fixed-dim": "#a1d3a4",
+              "on-tertiary-container": "#fffbff",
+              "primary-fixed-dim": "#62df7d",
+              "error-container": "#ffdad6",
+              "on-secondary-fixed": "#002109",
+              "secondary-container": "#baecbc",
+              "on-secondary": "#ffffff",
+              "surface-dim": "#dcd9d9",
+              "on-secondary-fixed-variant": "#23502c",
+              "secondary": "#3b6842",
+              "surface-container": "#f0edec",
+              "error": "#ba1a1a"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+<!-- TopNavBar (Shared Component) -->
+<header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-md shadow-sm dark:shadow-none font-['Inter'] antialiased">
+<nav class="flex items-center justify-between px-8 py-4 max-w-7xl mx-auto w-full">
+<div class="flex items-center gap-8">
+<a class="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50" href="#">Atelier</a>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-green-700 dark:text-green-500 font-semibold border-b-2 border-green-700 dark:border-green-500 pb-1" href="#">Beranda</a>
+<a class="text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors" href="#">Produk</a>
+<a class="text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors" href="#">Kategori</a>
+<a class="text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors" href="#">Tentang Kami</a>
+</div>
+</div>
+<div class="flex-1 max-w-md mx-8 hidden lg:block">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full text-sm focus:ring-2 focus:ring-primary/20 transition-all outline-none" placeholder="Cari produk impian Anda..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg transition-all duration-300 scale-95 active:scale-90 text-zinc-600 dark:text-zinc-400">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+</button>
+<button class="p-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg transition-all duration-300 scale-95 active:scale-90 text-zinc-600 dark:text-zinc-400">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</nav>
+</header>
+<main class="pt-24 space-y-20 pb-20">
+<!-- Hero Section: Editorial Banner -->
+<section class="max-w-7xl mx-auto px-8">
+<div class="relative h-[600px] rounded-xl overflow-hidden group">
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="Modern minimalist fashion editorial with high-end apparel on clean background, soft natural lighting, elegant premium mood" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNh1_o_QliXLYFXeBEDyT9CbJ4j7llTSzCh7113YIZmzvtDKSkWk1ib0nQJB51QH5IwSDUZ0lRFAf5mF-cqlA_5_tr_pxUn4VREJ_v9nWQ8HYkeT8RnMvxEeUF5oX3TivepohVgXRHgHX8Da-B1Ct3x1iCv4yq3GSjJtDJFHkrgiDEa7QuCXzvVMWXdhH61wdgCod9KOeB1VKdhCHfajo7-YQDGCTy77xRDSzOK0u17iWrsGrIFa5n0rZv6td0u8gyZ0RnYhy5UX1Q"/>
+<div class="absolute inset-0 bg-gradient-to-r from-on-surface/60 to-transparent flex items-center px-16">
+<div class="max-w-xl text-white">
+<span class="inline-block px-4 py-1 bg-tertiary rounded-full text-[10px] font-bold tracking-widest uppercase mb-6">Koleksi Terbatas</span>
+<h1 class="text-6xl font-bold leading-tight mb-6 tracking-tight">Koleksi Musim Gugur: Diskon hingga 50%</h1>
+<p class="text-lg text-white/90 mb-10 leading-relaxed font-light">Temukan kurasi produk pilihan dari perajin lokal dengan kualitas premium yang mendunia.</p>
+<a class="inline-flex items-center gap-3 bg-primary hover:bg-primary-container text-on-primary px-8 py-4 rounded-xl font-semibold transition-all transform active:scale-95" href="#">
+                            Belanja Sekarang
+                            <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Category Bento Section -->
+<section class="max-w-7xl mx-auto px-8">
+<div class="flex justify-between items-end mb-10">
+<div>
+<h2 class="text-3xl font-bold tracking-tight mb-2">Jelajahi Kategori</h2>
+<p class="text-outline">Temukan apa yang Anda butuhkan melalui pilihan kategori kami.</p>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+<!-- Category Item -->
+<a class="group flex flex-col items-center p-6 bg-surface-container-low rounded-xl transition-all hover:bg-surface-container-highest" href="#">
+<div class="w-16 h-16 bg-surface-container-lowest rounded-full flex items-center justify-center mb-4 shadow-sm group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl">devices</span>
+</div>
+<span class="text-sm font-semibold">Elektronik</span>
+</a>
+<a class="group flex flex-col items-center p-6 bg-surface-container-low rounded-xl transition-all hover:bg-surface-container-highest" href="#">
+<div class="w-16 h-16 bg-surface-container-lowest rounded-full flex items-center justify-center mb-4 shadow-sm group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl">apparel</span>
+</div>
+<span class="text-sm font-semibold">Pakaian</span>
+</a>
+<a class="group flex flex-col items-center p-6 bg-surface-container-low rounded-xl transition-all hover:bg-surface-container-highest" href="#">
+<div class="w-16 h-16 bg-surface-container-lowest rounded-full flex items-center justify-center mb-4 shadow-sm group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl">restaurant</span>
+</div>
+<span class="text-sm font-semibold">Makanan</span>
+</a>
+<a class="group flex flex-col items-center p-6 bg-surface-container-low rounded-xl transition-all hover:bg-surface-container-highest" href="#">
+<div class="w-16 h-16 bg-surface-container-lowest rounded-full flex items-center justify-center mb-4 shadow-sm group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl">chair</span>
+</div>
+<span class="text-sm font-semibold">Furnitur</span>
+</a>
+<a class="group flex flex-col items-center p-6 bg-surface-container-low rounded-xl transition-all hover:bg-surface-container-highest" href="#">
+<div class="w-16 h-16 bg-surface-container-lowest rounded-full flex items-center justify-center mb-4 shadow-sm group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl">content_cut</span>
+</div>
+<span class="text-sm font-semibold">Kecantikan</span>
+</a>
+<a class="group flex flex-col items-center p-6 bg-surface-container-low rounded-xl transition-all hover:bg-surface-container-highest" href="#">
+<div class="w-16 h-16 bg-surface-container-lowest rounded-full flex items-center justify-center mb-4 shadow-sm group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl">sports_soccer</span>
+</div>
+<span class="text-sm font-semibold">Olahraga</span>
+</a>
+</div>
+</section>
+<!-- Popular Products: The "Atelier" Card Grid -->
+<section class="max-w-7xl mx-auto px-8">
+<div class="flex justify-between items-center mb-10">
+<h2 class="text-3xl font-bold tracking-tight">Produk Populer</h2>
+<a class="text-primary font-semibold flex items-center gap-2 hover:underline" href="#">
+                    Lihat Semua
+                    <span class="material-symbols-outlined text-sm">open_in_new</span>
+</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Card 1 -->
+<div class="group bg-surface-container-lowest rounded-xl p-4 transition-all duration-300 hover:shadow-[0_20px_40px_-15px_rgba(0,107,44,0.08)]">
+<div class="relative rounded-lg overflow-hidden mb-6 aspect-square bg-surface-container-low">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Minimalist wireless headphones in matte black on grey concrete surface, studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAN4aCAwIBStmjLdWkhq4j3XaPsEw0vto4zQduzZ-f9WohXrTHyrs7dVVVjRJLESzg3dvQUmtFcAVpOGGYP9wY6lhCFY8TP7Gep_fCMZUiOnX_PtL4por0463iPRa8bxUpY7zL3ASlPyEOjuY-GT-4sH8IA1VspxNqgbk1cpCJtW1PMFBsV7-X1UIyihLYJep-U4JnbG8nYKRtfoLbOtdjTXszoUEf6_W5Bq6RN-DQDyqvcNQdHwD_JIHA9QbCHac-6UG9BMNfE9hBe"/>
+<button class="absolute top-4 right-4 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-md text-on-surface hover:text-tertiary transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="space-y-1 mb-4">
+<div class="flex items-center gap-1 text-tertiary mb-1">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs font-bold text-on-surface">4.9</span>
+<span class="text-[10px] text-outline ml-1">(120 Ulasan)</span>
+</div>
+<h3 class="text-lg font-medium tracking-tight">Sonic Pro Wireless</h3>
+<p class="text-primary font-bold text-xl">Rp 2.499.000</p>
+</div>
+<button class="w-full py-3 bg-primary text-on-primary rounded-xl font-bold text-xs tracking-widest uppercase hover:bg-primary-container transition-all active:scale-95">
+                        TAMBAH KE KERANJANG
+                    </button>
+</div>
+<!-- Card 2 -->
+<div class="group bg-surface-container-lowest rounded-xl p-4 transition-all duration-300 hover:shadow-[0_20px_40px_-15px_rgba(0,107,44,0.08)]">
+<div class="relative rounded-lg overflow-hidden mb-6 aspect-square bg-surface-container-low">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Luxury analog watch with white dial and tan leather strap on minimal white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA25ESxfWMvsRaaspGHgB14p8Mrn4d_HuQoDfOih5YwC-HUgcxGgeKQD06exzC9OuzCaeKjkC6TDw7CdYi304NEwwvUfdQnMIkFXLZYdrfo3OJ_kyqSH3DfS7vjgCTxScdcSVmkyKi9YmnI5zj4KV9cPndO1JixWbQRpLk11GI-x6WP44bwrrSIaRrCIYhSEjxpTpaChX-l-5HfpDADbHujViUgLb-uQAnQsHTGaoV57hTL8PCgzuW4T0-AxwpJQeUBQVZCcIoTE1hf"/>
+<span class="absolute top-4 left-4 bg-tertiary text-white text-[10px] font-bold px-2 py-1 rounded">PROMO</span>
+</div>
+<div class="space-y-1 mb-4">
+<div class="flex items-center gap-1 text-tertiary mb-1">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs font-bold text-on-surface">4.8</span>
+<span class="text-[10px] text-outline ml-1">(85 Ulasan)</span>
+</div>
+<h3 class="text-lg font-medium tracking-tight">Classic Chronograph</h3>
+<p class="text-primary font-bold text-xl">Rp 1.850.000</p>
+</div>
+<button class="w-full py-3 bg-primary text-on-primary rounded-xl font-bold text-xs tracking-widest uppercase hover:bg-primary-container transition-all active:scale-95">
+                        TAMBAH KE KERANJANG
+                    </button>
+</div>
+<!-- Card 3 -->
+<div class="group bg-surface-container-lowest rounded-xl p-4 transition-all duration-300 hover:shadow-[0_20px_40px_-15px_rgba(0,107,44,0.08)]">
+<div class="relative rounded-lg overflow-hidden mb-6 aspect-square bg-surface-container-low">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Designer sunglasses with tortoiseshell frame isolated on bright background, luxury lifestyle" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxcQfiZxaR7JUpCa9pMtW35K1_HDAUbgt9pgc57cBRYR7F6HhlDBXnYmd1EL-wo8RklAwPQd5ZXlPMLSy3ZrW-NZYE1D4SJ8GSxmGvrgqsXbabBETa_s-IWlEn5TpcFdjVLbJiRMVaLMV4wHySYy7Gu7YON58WuvDFLhc53qFzcw-M8EVWZt9U3t6KM1J5i8VY-rkqHDSXxtXnQxA-T0az5S1djNdL2OGZr7lXroCREBVxc1hsC6t4aQ8_uo2YRqJZSaKEK7yshqn3"/>
+</div>
+<div class="space-y-1 mb-4">
+<div class="flex items-center gap-1 text-tertiary mb-1">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs font-bold text-on-surface">4.7</span>
+<span class="text-[10px] text-outline ml-1">(240 Ulasan)</span>
+</div>
+<h3 class="text-lg font-medium tracking-tight">Aviator Elite Gold</h3>
+<p class="text-primary font-bold text-xl">Rp 750.000</p>
+</div>
+<button class="w-full py-3 bg-primary text-on-primary rounded-xl font-bold text-xs tracking-widest uppercase hover:bg-primary-container transition-all active:scale-95">
+                        TAMBAH KE KERANJANG
+                    </button>
+</div>
+<!-- Card 4 -->
+<div class="group bg-surface-container-lowest rounded-xl p-4 transition-all duration-300 hover:shadow-[0_20px_40px_-15px_rgba(0,107,44,0.08)]">
+<div class="relative rounded-lg overflow-hidden mb-6 aspect-square bg-surface-container-low">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Vibrant red athletic running shoe displayed against a dark background, dynamic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAE4Ck-kGj0i7LuLJBb5Yx9OELe_qa0VXsVeQ95R61I67KnVPy1839QKXzmX-kVCowezTI6henMnTTSwdC05kkyWS72GLQq5G8ianUlWkVaM-OiZNZzdmKS1MOGxGIJDUO71bNTSDVBZFw3oJf_W6wHOimIR6HL8eGb1kaxRI2fj8elfzEi0IUxMaSrF9X5Mbp__BSiCzFzTg6SnNdSATpUyr3WHMy8iMdYbHczr0MiLMls_ynUT93ZDo_JfqtXVhlUiX-fvDdvTKE"/>
+</div>
+<div class="space-y-1 mb-4">
+<div class="flex items-center gap-1 text-tertiary mb-1">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs font-bold text-on-surface">4.9</span>
+<span class="text-[10px] text-outline ml-1">(1.2k Ulasan)</span>
+</div>
+<h3 class="text-lg font-medium tracking-tight">Volt Runner X1</h3>
+<p class="text-primary font-bold text-xl">Rp 1.200.000</p>
+</div>
+<button class="w-full py-3 bg-primary text-on-primary rounded-xl font-bold text-xs tracking-widest uppercase hover:bg-primary-container transition-all active:scale-95">
+                        TAMBAH KE KERANJANG
+                    </button>
+</div>
+</div>
+</section>
+<!-- Promo Banner: Horizontal -->
+<section class="max-w-7xl mx-auto px-8">
+<div class="bg-primary-container rounded-xl overflow-hidden flex flex-col md:flex-row items-center">
+<div class="flex-1 p-12 text-on-primary-container">
+<h2 class="text-4xl font-bold mb-4 tracking-tight">Kebutuhan Rumah Tangga Lebih Hemat</h2>
+<p class="text-lg mb-8 opacity-90">Dapatkan cashback hingga Rp 100.000 untuk pembelian pertama Anda di kategori Perlengkapan Rumah.</p>
+<div class="flex gap-4">
+<div class="bg-white/20 backdrop-blur-md p-4 rounded-lg">
+<p class="text-xs uppercase font-bold tracking-widest opacity-70 mb-1">Kode Promo</p>
+<p class="text-2xl font-mono font-bold">RUMAHBARU</p>
+</div>
+<button class="bg-on-primary-fixed text-white px-8 py-4 rounded-xl font-bold self-center hover:opacity-90 transition-opacity">
+                            Klaim Sekarang
+                        </button>
+</div>
+</div>
+<div class="flex-1 h-full min-h-[300px] w-full relative">
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="Modern clean white kitchen aesthetic with soft wooden accents, sunlight streaming through window" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBufvqLdX0UpxhkhY-1uQTOcP6NMPWIMLOyfLIPsKt2oWAFPHQU0LL5_C1iQPTZ5k5s6AAA3n6BR7faB7O0-1biymPjzyJbIapn0HTQPc9WwVS3GcoC5gMfdNNIbwdjMPZg2SQu7sql7-dIlvkcDgWR5jr-WhubzdBA1_TDd8RPSWPjkKBqBFHmtkwcvlRxB5l4Lrit4n7CQDHvj13SfqzUq3vlLT-pVGSa0W7ZqzbSgRxTA3VfyVWVGZ4YL1XBrgSOjfIxS6RteNSE"/>
+</div>
+</div>
+</section>
+<!-- Features Bar -->
+<section class="max-w-7xl mx-auto px-8">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8 py-12 border-y border-outline-variant/30">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary text-4xl">local_shipping</span>
+<div>
+<h4 class="font-bold text-sm">Gratis Ongkir</h4>
+<p class="text-xs text-outline">Tanpa minimum pembelian</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary text-4xl">verified_user</span>
+<div>
+<h4 class="font-bold text-sm">Garansi 100%</h4>
+<p class="text-xs text-outline">Produk original berkualitas</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary text-4xl">support_agent</span>
+<div>
+<h4 class="font-bold text-sm">Dukungan 24/7</h4>
+<p class="text-xs text-outline">Siap melayani Anda kapanpun</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary text-4xl">payments</span>
+<div>
+<h4 class="font-bold text-sm">Pembayaran Aman</h4>
+<p class="text-xs text-outline">Beragam pilihan metode</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="bg-zinc-50 dark:bg-zinc-950 w-full border-t border-zinc-200 dark:border-zinc-800 font-['Inter'] tracking-wide">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 px-8 py-16 max-w-7xl mx-auto w-full">
+<div class="space-y-6">
+<h3 class="text-xl font-bold text-zinc-900 dark:text-zinc-50">Atelier</h3>
+<p class="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed">
+                    Menghadirkan kurasi produk terbaik untuk gaya hidup modern Anda. Kualitas dan estetika dalam satu genggaman.
+                </p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-zinc-200 dark:bg-zinc-800 flex items-center justify-center text-zinc-600 dark:text-zinc-400 hover:bg-primary hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined text-lg">social_leaderboard</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-zinc-200 dark:bg-zinc-800 flex items-center justify-center text-zinc-600 dark:text-zinc-400 hover:bg-primary hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined text-lg">camera_enhance</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-zinc-200 dark:bg-zinc-800 flex items-center justify-center text-zinc-600 dark:text-zinc-400 hover:bg-primary hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined text-lg">alternate_email</span>
+</a>
+</div>
+</div>
+<div class="space-y-6">
+<h4 class="font-bold text-zinc-900 dark:text-zinc-50">Navigasi</h4>
+<ul class="space-y-4">
+<li><a class="text-zinc-500 dark:text-zinc-400 hover:text-green-600 dark:hover:text-green-400 transition-all underline decoration-2 underline-offset-4 text-sm" href="#">Tentang Kami</a></li>
+<li><a class="text-zinc-500 dark:text-zinc-400 hover:text-green-600 dark:hover:text-green-400 transition-all underline decoration-2 underline-offset-4 text-sm" href="#">Produk Terbaru</a></li>
+<li><a class="text-zinc-500 dark:text-zinc-400 hover:text-green-600 dark:hover:text-green-400 transition-all underline decoration-2 underline-offset-4 text-sm" href="#">Blog &amp; Berita</a></li>
+<li><a class="text-zinc-500 dark:text-zinc-400 hover:text-green-600 dark:hover:text-green-400 transition-all underline decoration-2 underline-offset-4 text-sm" href="#">Karir</a></li>
+</ul>
+</div>
+<div class="space-y-6">
+<h4 class="font-bold text-zinc-900 dark:text-zinc-50">Bantuan</h4>
+<ul class="space-y-4">
+<li><a class="text-zinc-500 dark:text-zinc-400 hover:text-green-600 dark:hover:text-green-400 transition-all underline decoration-2 underline-offset-4 text-sm" href="#">Hubungi Kami</a></li>
+<li><a class="text-zinc-500 dark:text-zinc-400 hover:text-green-600 dark:hover:text-green-400 transition-all underline decoration-2 underline-offset-4 text-sm" href="#">Kebijakan Privasi</a></li>
+<li><a class="text-zinc-500 dark:text-zinc-400 hover:text-green-600 dark:hover:text-green-400 transition-all underline decoration-2 underline-offset-4 text-sm" href="#">Syarat &amp; Ketentuan</a></li>
+<li><a class="text-zinc-500 dark:text-zinc-400 hover:text-green-600 dark:hover:text-green-400 transition-all underline decoration-2 underline-offset-4 text-sm" href="#">FAQ</a></li>
+</ul>
+</div>
+<div class="space-y-6">
+<h4 class="font-bold text-zinc-900 dark:text-zinc-50">Newsletter</h4>
+<p class="text-zinc-500 dark:text-zinc-400 text-sm">Dapatkan info promo dan koleksi terbaru langsung di email Anda.</p>
+<div class="flex gap-2">
+<input class="flex-1 bg-white dark:bg-zinc-900 border-none rounded-lg text-sm px-4 focus:ring-2 focus:ring-primary/50" placeholder="Email Anda" type="email"/>
+<button class="bg-primary text-white p-2 rounded-lg hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-8 py-8 border-t border-zinc-200 dark:border-zinc-800 flex flex-col md:flex-row justify-between items-center gap-4 text-zinc-500 dark:text-zinc-400 text-xs">
+<p>© 2024 Atelier Indonesia. Hak Cipta Dilindungi.</p>
+<div class="flex gap-6">
+<span class="material-symbols-outlined text-2xl">payments</span>
+<span class="material-symbols-outlined text-2xl">credit_card</span>
+<span class="material-symbols-outlined text-2xl">account_balance_wallet</span>
+</div>
+</div>
+</footer>
+</body></html>
